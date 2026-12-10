@@ -1,26 +1,210 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * Design tokens do Acora Design System (wireframes/ds/acora/tokens) +
+ * cores de status usadas nas telas OnePot (medidores de capacidade).
+ * A paleta padrão do Tailwind é desligada: só as cores do produto existem.
+ */
+@theme {
+  --color-*: initial;
+
+  /* Básicas */
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-white: #ffffff;
+  --color-black: #000000;
+
+  /* Acora Red (primária) + interação */
+  --color-brand-50: #fde8e9; /* tint 8% */
+  --color-brand-500: #ed1c24; /* Pantone 1795 */
+  --color-brand-600: #d4151d; /* hover */
+  --color-brand-700: #b3121a; /* press */
+
+  /* Gunmetal: superfícies escuras (header) */
+  --color-gunmetal: #202c39;
+
+  /* Secundárias Acora (gráficos e destaques) */
+  --color-sky-blue: #b1e0fb;
+  --color-taupe: #b6b4a4;
+  --color-light-coral: #ec6a6e;
+  --color-lavender: #aca6c9;
+  --color-blossom: #fdb0c2;
+  --color-asparagus: #659b5e;
+  --color-ash-grey: #9e9498;
+
+  /* Navy: portal legado Medequip Way */
+  --color-navy-50: #e9eef4;
+  --color-navy-100: #c9d6e3;
+  --color-navy-300: #8fa1b5;
+  --color-navy-700: #2b4c7e;
+  --color-navy-800: #1f3a5f;
+  --color-amber: #f2a900;
+
+  /* Neutros (rampa Acora) */
+  --color-neutral-0: #ffffff;
+  --color-neutral-25: #fbfbfb;
+  --color-neutral-50: #f7f7f8;
+  --color-neutral-100: #f0f0f0; /* Light Grey da marca */
+  --color-neutral-200: #e4e4e6;
+  --color-neutral-300: #d2d2d5;
+  --color-neutral-400: #b4b4b8;
+  --color-neutral-500: #949499;
+  --color-neutral-600: #76767a;
+  --color-neutral-700: #58585a; /* Grey da marca */
+  --color-neutral-800: #2e2e30;
+  --color-neutral-900: #1a1a1c;
+  --color-neutral-950: #0a0a0b;
+
+  /* Aliases semânticos (mesmos papéis do Acora) */
+  --color-heading: #000000;
+  --color-ink: #1a1a1c; /* text-body */
+  --color-ink-soft: #2e2e30;
+  --color-muted: #58585a;
+  --color-subtle: #76767a;
+  --color-line: #e4e4e6; /* border-subtle */
+  --color-line-strong: #d2d2d5; /* border-default */
+  --color-line-heavy: #58585a; /* border-strong */
+  --color-surface: #ffffff;
+  --color-surface-subtle: #f7f7f8;
+  --color-surface-muted: #f0f0f0;
+
+  /* Status das telas OnePot */
+  --color-success-50: #e6f4ea;
+  --color-success-600: #2e7d32;
+  --color-success-800: #1e5c24;
+
+  --color-warning-25: #fff8e6;
+  --color-warning-50: #fff4d6;
+  --color-warning-600: #b26a00;
+  --color-warning-800: #6b4000;
+
+  --color-danger-50: #fde8e9;
+  --color-danger-600: #c62828;
+  --color-danger-800: #9b111a;
+
+  /* Raios */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-xl: 16px;
+
+  /* Sombras (neutras) */
+  --shadow-xs: 0 1px 2px rgba(16, 16, 18, 0.06);
+  --shadow-sm: 0 1px 3px rgba(16, 16, 18, 0.08), 0 1px 2px rgba(16, 16, 18, 0.04);
+  --shadow-md: 0 4px 12px rgba(16, 16, 18, 0.08), 0 2px 4px rgba(16, 16, 18, 0.04);
+  --shadow-lg: 0 12px 28px rgba(16, 16, 18, 0.12), 0 4px 8px rgba(16, 16, 18, 0.05);
+  --shadow-xl: 0 24px 60px rgba(16, 16, 18, 0.16);
+  --shadow-focus: 0 0 0 3px rgba(237, 28, 36, 0.3);
+
+  /* Movimento */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Tipografia: Montserrat (títulos) + Carlito (clone do Calibri, corpo) */
+  --font-display: var(--font-montserrat), "Gill Sans", "Gill Sans MT", system-ui, sans-serif;
+  --font-body: var(--font-carlito), Calibri, "Gill Sans", system-ui, sans-serif;
+  --font-sans: var(--font-body);
+  --font-mono: ui-monospace, Menlo, Consolas, monospace;
+
+  --text-eyebrow: 0.8125rem;
+  --tracking-display: -0.01em;
+  --tracking-eyebrow: 0.14em;
+  --leading-display: 0.95;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  body {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--color-ink);
+    background: var(--color-white);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  ::selection {
+    background: var(--color-brand-500);
+    color: var(--color-white);
+  }
+
+  :focus-visible {
+    outline: none;
+    box-shadow: var(--shadow-focus);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ---------------------------------------------------------------------------
+ * Animações de overlays (Select customizado e Dialog)
+ * ------------------------------------------------------------------------- */
+@keyframes mq-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.mq-pop-in {
+  transform-origin: top center;
+  animation: mq-pop-in 160ms var(--ease-out) both;
+}
+
+/* Dialog nativo: entra e sai com fade + escala; backdrop com fade e blur. */
+.mq-dialog {
+  opacity: 0;
+  transform: translateY(8px) scale(0.96);
+  transition:
+    opacity 200ms var(--ease-out),
+    transform 200ms var(--ease-out),
+    overlay 200ms allow-discrete,
+    display 200ms allow-discrete;
+}
+
+.mq-dialog[open] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@starting-style {
+  .mq-dialog[open] {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+}
+
+.mq-dialog::backdrop {
+  background: rgb(10 10 11 / 0);
+  backdrop-filter: blur(0);
+  transition:
+    background-color 200ms var(--ease-out),
+    backdrop-filter 200ms var(--ease-out),
+    overlay 200ms allow-discrete,
+    display 200ms allow-discrete;
+}
+
+.mq-dialog[open]::backdrop {
+  background: rgb(10 10 11 / 0.45);
+  backdrop-filter: blur(2px);
+}
+
+@starting-style {
+  .mq-dialog[open]::backdrop {
+    background: rgb(10 10 11 / 0);
+    backdrop-filter: blur(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mq-pop-in,
+  .mq-dialog,
+  .mq-dialog::backdrop {
+    animation: none;
+    transition: none;
+  }
 }
